@@ -1,3 +1,4 @@
+#it will pass env into running container
 services:
   postgres:
     image: postgres:16-alpine
@@ -30,14 +31,16 @@ services:
     ports:
       - "8080:8080"
     environment:
+      #jdbc:postgresql://postgres - (postgres, service name as hostname)
       DB_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-unispot}
       DB_USERNAME: ${POSTGRES_USER:-postgres}
       DB_PASSWORD: ${POSTGRES_PASSWORD:-password}
       JPA_DDL_AUTO: ${JPA_DDL_AUTO:-update}
-      JWT_SECRET: ${JWT_SECRET:-dW5pc3BvdC1kZXYtc2VjcmV0LWtleS1tdXN0LWJlLWF0LWxlYXN0LTMyLWJ5dGVzLWxvbmc=}
+      # the :? form aborts "docker compose up" will show the message
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env ( can use- openssl rand -base64 32)}
       CLOUDINARY_URL: ${CLOUDINARY_URL:-}
       ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@unispot.dev}
-      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-meowmeow!}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}  #empty no admin created
       COOKIE_SAME_SITE: ${COOKIE_SAME_SITE:-Lax}
       COOKIE_SECURE: ${COOKIE_SECURE:-false}
     deploy:
